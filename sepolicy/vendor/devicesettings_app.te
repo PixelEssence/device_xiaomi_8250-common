@@ -27,3 +27,6 @@ allow devicesettings_app {
 # Allow devicesettings_app to access the battery node used by charging control
 allow devicesettings_app vendor_sysfs_battery_supply:dir search;
 allow devicesettings_app vendor_sysfs_battery_supply:file rw_file_perms;
+
+# Allow devicesettings_app to control the high touch polling rate.
+allow devicesettings_app sysfs_htsr:file rw_file_perms;

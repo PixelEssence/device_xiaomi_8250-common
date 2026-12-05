@@ -178,3 +178,6 @@ genfscon sysfs /devices/platform/soc/a8c000.i2c/i2c-2/2-005a/gain u:object_r:sys
 
 # Sensor
 genfscon sysfs /devices/virtual/touch/touch_dev/palm_sensor                                   u:object_r:vendor_sysfs_palm_sensor:s0
+
+# High touch polling rate (sysfs uses genfscon, not file_contexts).
+genfscon sysfs /devices/virtual/touch/touch_dev/bump_sample_rate                              u:object_r:sysfs_htsr:s0

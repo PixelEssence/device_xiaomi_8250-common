@@ -487,3 +487,6 @@ firmware_directories /vendor/firmware_mnt/image/
 
 # HBM
 /sys/class/drm/card0/card0-DSI-1                        disp_param                      0666    system  system
+
+# High touch polling rate
+/sys/devices/virtual/touch/touch_dev                    bump_sample_rate                0660    system  system

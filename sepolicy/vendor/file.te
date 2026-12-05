@@ -33,3 +33,6 @@ type vendor_sysfs_f0_value, fs_type, sysfs_type;
 
 # Alioth AW8697 custom waveform metadata.
 type vendor_sysfs_aw8697_custom_wave, fs_type, sysfs_type;
+
+# High touch polling rate node exposed by the touch driver.
+type sysfs_htsr, fs_type, sysfs_type;

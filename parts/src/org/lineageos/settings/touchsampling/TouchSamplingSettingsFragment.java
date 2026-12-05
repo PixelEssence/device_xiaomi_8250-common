@@ -22,16 +22,21 @@ public class TouchSamplingSettingsFragment extends SettingsBasePreferenceFragmen
         addPreferencesFromResource(R.xml.htsr_settings);
         mPreference = findPreference(HTSR_ENABLE_KEY);
         mPreference.setPersistent(false);
-        mPreference.setEnabled(TouchSamplingUtils.isSupported());
-        mPreference.setChecked(TouchSamplingUtils.isEnabled(requireContext()));
         mPreference.setOnPreferenceChangeListener(this);
+        updatePreference();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        updatePreference();
+    }
+
+    private void updatePreference() {
         boolean supported = TouchSamplingUtils.isSupported();
         mPreference.setEnabled(supported);
+        mPreference.setSummary(supported
+                ? R.string.htsr_enable_summary : R.string.htsr_unsupported_summary);
         mPreference.setChecked(supported && TouchSamplingUtils.isEnabled(requireContext()));
     }
 
