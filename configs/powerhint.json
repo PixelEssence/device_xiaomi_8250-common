@@ -2,7 +2,7 @@
   "Nodes": [
     {
       "Name": "CPULittleClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
         "9999999",
         "1612800",
@@ -18,7 +18,7 @@
     },
     {
       "Name": "CPULittleClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
       "Values": [
         "9999999",
         "691199",
@@ -26,11 +26,12 @@
         "1171200",
         "691200"
       ],
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
       "Name": "CPUBigClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq",
       "Values": [
         "9999999",
         "1958400",
@@ -48,7 +49,7 @@
     },
     {
       "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq",
       "Values": [
         "9999999",
         "1958400",
@@ -57,11 +58,12 @@
         "1747201",
         "710400"
       ],
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
       "Name": "CPUBigPlusClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq",
       "Values": [
         "9999999",
         "1862400",
@@ -79,7 +81,7 @@
     },
     {
       "Name": "CPUBigPlusClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_min_freq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq",
       "Values": [
         "9999999",
         "1862400",
@@ -89,6 +91,7 @@
         "960000",
         "844800"
       ],
+      "DefaultIndex": 6,
       "ResetOnInit": true
     },
     {
@@ -115,8 +118,7 @@
         "3",
         "4",
         "5",
-        "6",
-        "7"
+        "6"
       ],
       "Comments": [
         "0 => 670000000",
@@ -125,9 +127,9 @@
         "3 => 490000000",
         "4 => 441600000",
         "5 => 400000000",
-        "6 => 305000000",
-        "7 => 150000000"
+        "6 => 305000000"
       ],
+      "DefaultIndex": 6,
       "ResetOnInit": true
     },
     {
@@ -137,6 +139,7 @@
         "1",
         "0"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -146,6 +149,7 @@
         "1",
         "0"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -155,6 +159,7 @@
         "10000",
         "58"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -164,6 +169,7 @@
         "0",
         "3"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -173,6 +179,7 @@
         "0",
         "20"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -182,6 +189,7 @@
         "0",
         "10"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -191,6 +199,7 @@
         "10",
         "4"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -200,6 +209,7 @@
         "80",
         "34"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -210,6 +220,7 @@
         "9155",
         "2288"
       ],
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -220,6 +231,7 @@
         "2597",
         "762"
       ],
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -229,6 +241,7 @@
         "10",
         "4"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -238,6 +251,7 @@
         "0",
         "10"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -247,6 +261,7 @@
         "1612800000",
         "300000000"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -256,6 +271,7 @@
         "0",
         "3"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -265,6 +281,7 @@
         "1612800000",
         "300000000"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -274,6 +291,7 @@
         "1612800000",
         "300000000"
       ],
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
