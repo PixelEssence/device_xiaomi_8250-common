@@ -51,7 +51,8 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         ColorService.startService(context);
         VppUtils.startService(context);
         RefreshUtils.startService(context);
-        TouchSamplingUtils.restoreSamplingValue(context);
+        TouchSamplingUtils.restoreSamplingValue(context,
+                () -> ThermalUtils.startService(context));
         HbmUtils.syncAutoService(context);
         ChargeControlUtils.startService(context);
         overrideHdrTypes(context);
