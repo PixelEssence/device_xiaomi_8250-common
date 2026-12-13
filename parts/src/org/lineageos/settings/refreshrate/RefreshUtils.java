@@ -37,7 +37,7 @@ public final class RefreshUtils {
     private final Context mContext;
     private final SharedPreferences mSharedPrefs;
 
-    protected RefreshUtils(Context context) {
+    public RefreshUtils(Context context) {
         mContext = context.getApplicationContext();
         mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(mContext);
     }
@@ -129,31 +129,55 @@ public final class RefreshUtils {
         new RefreshUtils(context).clearPackage(packageName);
     }
 
-    private float currentMin() {
-        return Settings.System.getFloat(mContext.getContentResolver(),
-                Settings.System.MIN_REFRESH_RATE, 0f);
+    private String readRate(String key) {
+        return Settings.System.getString(mContext.getContentResolver(), key);
     }
 
-    private float currentPeak() {
-        return Settings.System.getFloat(mContext.getContentResolver(),
-                Settings.System.PEAK_REFRESH_RATE, REFRESH_STATE_EXTREME);
+    // Older builds stored these baselines as floats. Keep them until that override ends.
+    private String baseline(String key) {
+        Object value = mSharedPrefs.getAll().get(key);
+        if (value instanceof String) return (String) value;
+        if (value instanceof Float) return value.toString();
+        return null;
     }
 
-    private boolean writeRates(float min, float peak) {
-        float oldMin = currentMin();
-        float oldPeak = currentPeak();
+    private static boolean sameRate(String value, Float applied) {
+        if (value == null) return applied == null;
+        if (applied == null) return false;
+        try {
+            return Float.compare(Float.parseFloat(value), applied) == 0;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
 
-        if (!Settings.System.putFloat(mContext.getContentResolver(),
+    private boolean writeRates(String min, String peak) {
+        String oldMin = readRate(Settings.System.MIN_REFRESH_RATE);
+        String oldPeak = readRate(Settings.System.PEAK_REFRESH_RATE);
+
+        if (!Settings.System.putString(mContext.getContentResolver(),
                 Settings.System.MIN_REFRESH_RATE, min)) {
             return false;
         }
-        if (!Settings.System.putFloat(mContext.getContentResolver(),
+        if (!Settings.System.putString(mContext.getContentResolver(),
                 Settings.System.PEAK_REFRESH_RATE, peak)) {
-            Settings.System.putFloat(mContext.getContentResolver(),
+            Settings.System.putString(mContext.getContentResolver(),
                     Settings.System.MIN_REFRESH_RATE, oldMin);
-            Settings.System.putFloat(mContext.getContentResolver(),
+            Settings.System.putString(mContext.getContentResolver(),
                     Settings.System.PEAK_REFRESH_RATE, oldPeak);
             return false;
+        }
+        return true;
+    }
+
+    public boolean setGlobalRefreshRate(float rate) {
+        String value = Float.toString(rate);
+        if (!writeRates(value, value)) return false;
+        if (mSharedPrefs.getBoolean(PREF_OVERRIDE_ACTIVE, false)) {
+            mSharedPrefs.edit()
+                    .putString(PREF_BASE_MIN, value)
+                    .putString(PREF_BASE_PEAK, value)
+                    .apply();
         }
         return true;
     }
@@ -161,8 +185,8 @@ public final class RefreshUtils {
     private void captureBaselineIfNeeded() {
         if (mSharedPrefs.getBoolean(PREF_OVERRIDE_ACTIVE, false)) return;
         mSharedPrefs.edit()
-                .putFloat(PREF_BASE_MIN, currentMin())
-                .putFloat(PREF_BASE_PEAK, currentPeak())
+                .putString(PREF_BASE_MIN, readRate(Settings.System.MIN_REFRESH_RATE))
+                .putString(PREF_BASE_PEAK, readRate(Settings.System.PEAK_REFRESH_RATE))
                 .putBoolean(PREF_OVERRIDE_ACTIVE, true)
                 .apply();
     }
@@ -177,16 +201,17 @@ public final class RefreshUtils {
         SharedPreferences.Editor editor = mSharedPrefs.edit();
         boolean changed = false;
 
-        float min = currentMin();
-        float peak = currentPeak();
-        if (mSharedPrefs.contains(PREF_APPLIED_MIN)
-                && Float.compare(min, mSharedPrefs.getFloat(PREF_APPLIED_MIN, min)) != 0) {
-            editor.putFloat(PREF_BASE_MIN, min);
+        String min = readRate(Settings.System.MIN_REFRESH_RATE);
+        String peak = readRate(Settings.System.PEAK_REFRESH_RATE);
+        Float appliedMin = mSharedPrefs.contains(PREF_APPLIED_MIN)
+                ? mSharedPrefs.getFloat(PREF_APPLIED_MIN, 0f) : null;
+        if (mSharedPrefs.contains(PREF_APPLIED_PEAK) && !sameRate(min, appliedMin)) {
+            editor.putString(PREF_BASE_MIN, min);
             changed = true;
         }
         if (mSharedPrefs.contains(PREF_APPLIED_PEAK)
-                && Float.compare(peak, mSharedPrefs.getFloat(PREF_APPLIED_PEAK, peak)) != 0) {
-            editor.putFloat(PREF_BASE_PEAK, peak);
+                && !sameRate(peak, mSharedPrefs.getFloat(PREF_APPLIED_PEAK, 0f))) {
+            editor.putString(PREF_BASE_PEAK, peak);
             changed = true;
         }
         if (changed) editor.apply();
@@ -196,9 +221,7 @@ public final class RefreshUtils {
         if (!mSharedPrefs.getBoolean(PREF_OVERRIDE_ACTIVE, false)) return true;
 
         preserveExternalChanges();
-        float min = mSharedPrefs.getFloat(PREF_BASE_MIN, 0f);
-        float peak = mSharedPrefs.getFloat(PREF_BASE_PEAK, REFRESH_STATE_EXTREME);
-        if (!writeRates(min, peak)) {
+        if (!writeRates(baseline(PREF_BASE_MIN), baseline(PREF_BASE_PEAK))) {
             Log.w(TAG, "Cannot restore user refresh-rate baseline");
             return false;
         }
@@ -213,34 +236,39 @@ public final class RefreshUtils {
         return true;
     }
 
-    public static void updateUserBaseline(Context context, float min, float peak) {
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(
-                context.getApplicationContext());
-        if (prefs.getBoolean(PREF_OVERRIDE_ACTIVE, false)) {
-            prefs.edit().putFloat(PREF_BASE_MIN, min).putFloat(PREF_BASE_PEAK, peak).apply();
-        }
-    }
-
     protected boolean setRefreshRate(String packageName) {
         int state = getStateForPackage(packageName);
         if (state == STATE_DEFAULT) return restoreDefaultRates();
 
         preserveExternalChanges();
         captureBaselineIfNeeded();
-        float baseMin = mSharedPrefs.getFloat(PREF_BASE_MIN, 0f);
         float targetPeak = state == STATE_STANDARD
                 ? REFRESH_STATE_STANDARD : REFRESH_STATE_EXTREME;
-        float targetMin = baseMin > targetPeak ? targetPeak : baseMin;
+        // Leave an unset minimum to the platform unless an explicit minimum needs capping.
+        Float baseMin = null;
+        String savedMin = baseline(PREF_BASE_MIN);
+        if (savedMin != null) {
+            try {
+                baseMin = Float.parseFloat(savedMin);
+            } catch (NumberFormatException e) {
+                Log.w(TAG, "Ignoring invalid refresh baseline " + savedMin);
+            }
+        }
+        Float targetMin = baseMin == null ? null : Math.min(baseMin, targetPeak);
 
-        if (!writeRates(targetMin, targetPeak)) {
+        if (!writeRates(targetMin == null ? null : targetMin.toString(),
+                Float.toString(targetPeak))) {
             Log.w(TAG, "Cannot apply per-app refresh rate for " + packageName);
             restoreDefaultRates();
             return false;
         }
-        mSharedPrefs.edit()
-                .putFloat(PREF_APPLIED_MIN, targetMin)
-                .putFloat(PREF_APPLIED_PEAK, targetPeak)
-                .apply();
+        SharedPreferences.Editor editor = mSharedPrefs.edit();
+        if (targetMin == null) {
+            editor.remove(PREF_APPLIED_MIN);
+        } else {
+            editor.putFloat(PREF_APPLIED_MIN, targetMin);
+        }
+        editor.putFloat(PREF_APPLIED_PEAK, targetPeak).apply();
         return true;
     }
 }
