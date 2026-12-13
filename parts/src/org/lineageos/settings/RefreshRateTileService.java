@@ -88,25 +88,6 @@ public class RefreshRateTileService extends TileService {
         return Settings.System.getFloat(getContentResolver(), key, fallback);
     }
 
-    private boolean writeRate(float rate) {
-        float oldMin = readSetting(Settings.System.MIN_REFRESH_RATE, rate);
-        float oldPeak = readSetting(Settings.System.PEAK_REFRESH_RATE, rate);
-
-        if (!Settings.System.putFloat(getContentResolver(),
-                Settings.System.MIN_REFRESH_RATE, rate)) {
-            return false;
-        }
-        if (!Settings.System.putFloat(getContentResolver(),
-                Settings.System.PEAK_REFRESH_RATE, rate)) {
-            Settings.System.putFloat(getContentResolver(),
-                    Settings.System.MIN_REFRESH_RATE, oldMin);
-            Settings.System.putFloat(getContentResolver(),
-                    Settings.System.PEAK_REFRESH_RATE, oldPeak);
-            return false;
-        }
-        return true;
-    }
-
     private String formatRate(float rate) {
         return String.format(Locale.US, "%.02f Hz", rate).replaceAll("[.,]00", "");
     }
@@ -193,10 +174,7 @@ public class RefreshRateTileService extends TileService {
                 Settings.System.MIN_REFRESH_RATE, mRates.get(0)));
         float next = mRates.get((current + 1) % mRates.size());
 
-        if (writeRate(next)) {
-            // Keep the per-app baseline in sync when a rule is currently active.
-            RefreshUtils.updateUserBaseline(this, next, next);
-        } else {
+        if (!new RefreshUtils(this).setGlobalRefreshRate(next)) {
             Toast.makeText(this, R.string.parts_apply_failed, Toast.LENGTH_SHORT).show();
         }
         updateTile();
