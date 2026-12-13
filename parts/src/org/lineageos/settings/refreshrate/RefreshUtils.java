@@ -115,6 +115,20 @@ public final class RefreshUtils {
         return STATE_DEFAULT;
     }
 
+    /**
+     * Drop the per-app profile when its package is fully removed, so a later
+     * app reusing the name does not inherit it.
+     */
+    public void clearPackage(String packageName) {
+        if (getStateForPackage(packageName) != STATE_DEFAULT) {
+            writePackage(packageName, STATE_DEFAULT);
+        }
+    }
+
+    public static void dropPackage(Context context, String packageName) {
+        new RefreshUtils(context).clearPackage(packageName);
+    }
+
     private float currentMin() {
         return Settings.System.getFloat(mContext.getContentResolver(),
                 Settings.System.MIN_REFRESH_RATE, 0f);
