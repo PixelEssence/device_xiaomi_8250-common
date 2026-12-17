@@ -23,8 +23,16 @@ import androidx.fragment.app.Fragment;
 
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 import com.android.settingslib.collapsingtoolbar.R;
+import com.android.settingslib.widget.ExpressiveDesignEnabledProvider;
 
-public class HBMActivity extends CollapsingToolbarBaseActivity {
+public class HBMActivity extends CollapsingToolbarBaseActivity
+        implements ExpressiveDesignEnabledProvider {
+
+    @Override
+    public boolean isExpressiveDesignEnabled() {
+        // Opt this page into the SettingsLib Material 3 expressive layout.
+        return true;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

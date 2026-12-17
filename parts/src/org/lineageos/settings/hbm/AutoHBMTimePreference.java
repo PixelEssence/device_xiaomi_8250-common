@@ -7,39 +7,69 @@
 package org.lineageos.settings.hbm;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Bundle;
 import android.util.AttributeSet;
-import android.util.Log;
-import androidx.preference.Preference;
-import androidx.preference.PreferenceManager;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
 import androidx.preference.PreferenceViewHolder;
 
-public class AutoHBMTimePreference extends CustomSeekBarPreference {
+import com.android.settingslib.widget.SliderPreference;
+import com.google.android.material.slider.Slider;
 
-    private static int mMinVal = 1;
-    private static int mMaxVal = 10;
-    private static int mDefVal = 1;
+import org.lineageos.settings.R;
+
+public class AutoHBMTimePreference extends SliderPreference
+        implements Slider.OnSliderTouchListener {
+
+    private static final int MIN_VAL = HbmUtils.MIN_DISABLE_TIME;
+    private static final int MAX_VAL = HbmUtils.MAX_DISABLE_TIME;
+    private static final int STEP = 1;
+
+    private TextView mSummaryView;
 
     public AutoHBMTimePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
 
-        mInterval = 1;
-        mShowSign = false;
-        mUnits = "";
-        mContinuousUpdates = false;
-        mMinValue = mMinVal;
-        mMaxValue = mMaxVal;
-        mDefaultValueExists = true;
-        mDefaultValue = mDefVal;
-        mValue = HbmUtils.getDisableDelay(getContext());
-
-        setPersistent(false);
+        setMin(MIN_VAL);
+        setMax(MAX_VAL);
+        setSliderIncrement(STEP);
+        setShowSliderValue(true);
+        setLabelFormater(value -> (int) value + " s");
+        setExtraTouchListener(this);
     }
 
     @Override
-    protected void changeValue(int newValue) {
-        SharedPreferences.Editor prefChange = PreferenceManager.getDefaultSharedPreferences(getContext()).edit();
-        prefChange.putString(HBMFragment.KEY_HBM_DISABLE_TIME, String.valueOf(newValue)).apply();
+    protected void onSetInitialValue(Object defaultValue) {
+        final int value = HbmUtils.getDisableDelay(getContext());
+        setValue(value);
+        persistInt(value);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull PreferenceViewHolder holder) {
+        super.onBindViewHolder(holder);
+
+        mSummaryView = (TextView) holder.findViewById(android.R.id.summary);
+        if (mSummaryView != null) {
+            mSummaryView.setVisibility(View.VISIBLE);
+            updateSummaryView(getValue());
+        }
+    }
+
+    @Override
+    public void onStartTrackingTouch(@NonNull Slider slider) {
+    }
+
+    @Override
+    public void onStopTrackingTouch(@NonNull Slider slider) {
+        updateSummaryView((int) slider.getValue());
+    }
+
+    private void updateSummaryView(int value) {
+        if (mSummaryView != null) {
+            mSummaryView.setText(getContext().getString(
+                    R.string.hbm_disable_time_summary, value));
+        }
     }
 }

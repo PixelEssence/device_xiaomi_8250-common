@@ -13,13 +13,21 @@ import android.widget.SearchView;
 import androidx.fragment.app.Fragment;
 
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import com.android.settingslib.widget.ExpressiveDesignEnabledProvider;
 
 import org.lineageos.settings.R;
 
-public class ThermalActivity extends CollapsingToolbarBaseActivity {
+public class ThermalActivity extends CollapsingToolbarBaseActivity
+        implements ExpressiveDesignEnabledProvider {
     private static final String TAG_THERMAL = "thermal";
     private static final int MENU_INFO = 1;
     private static final int MENU_SEARCH = 2;
+
+    @Override
+    public boolean isExpressiveDesignEnabled() {
+        // Opt this page into the SettingsLib Material 3 expressive layout.
+        return true;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

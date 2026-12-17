@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 shape token for pill-shaped active controls and icon containers. -->
+    <dimen name="parts_shape_pill">24dp</dimen>
+
+    <!-- Minimum Android touch target size for interactive rows and icon buttons. -->
+    <dimen name="parts_touch_target">48dp</dimen>
+</resources>

@@ -7,9 +7,17 @@ import android.os.Bundle;
 import android.view.MenuItem;
 
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import com.android.settingslib.widget.ExpressiveDesignEnabledProvider;
 
-public class ThermalInfoActivity extends CollapsingToolbarBaseActivity {
+public class ThermalInfoActivity extends CollapsingToolbarBaseActivity
+        implements ExpressiveDesignEnabledProvider {
     private static final String TAG_INFO = "thermal_info";
+
+    @Override
+    public boolean isExpressiveDesignEnabled() {
+        // Opt this page into the SettingsLib Material 3 expressive layout.
+        return true;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

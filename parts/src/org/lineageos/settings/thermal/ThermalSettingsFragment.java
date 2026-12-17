@@ -64,6 +64,7 @@ public class ThermalSettingsFragment extends Fragment
     private View mSystemHeader;
     private View mSystemContent;
     private TextView mSystemHeaderSummary;
+    private TextView mEmptyState;
     private ImageView mSystemExpand;
     private TextView mBaseProfile;
     private RadioGroup mRegionGroup;
@@ -73,6 +74,7 @@ public class ThermalSettingsFragment extends Fragment
     private boolean mBindingRegion;
     private boolean mSystemExpanded;
     private String mSearchQuery = "";
+    private String mSearchDisplayQuery = "";
     private List<ApplicationsState.AppEntry> mAllEntries = new ArrayList<>();
 
     @Override
@@ -100,6 +102,7 @@ public class ThermalSettingsFragment extends Fragment
         mSystemHeader = view.findViewById(R.id.thermal_system_header);
         mSystemContent = view.findViewById(R.id.thermal_system_content);
         mSystemHeaderSummary = view.findViewById(R.id.thermal_system_header_summary);
+        mEmptyState = view.findViewById(R.id.thermal_empty_state);
         mSystemExpand = view.findViewById(R.id.thermal_system_expand);
         mBaseProfile = view.findViewById(R.id.thermal_base_profile);
         mRegionGroup = view.findViewById(R.id.thermal_region_group);
@@ -206,7 +209,8 @@ public class ThermalSettingsFragment extends Fragment
     }
 
     void setSearchQuery(String query) {
-        mSearchQuery = query == null ? "" : query.trim().toLowerCase(Locale.getDefault());
+        mSearchDisplayQuery = query == null ? "" : query.trim();
+        mSearchQuery = mSearchDisplayQuery.toLowerCase(Locale.getDefault());
         if (isAdded()) {
             filterAndDisplayEntries();
         }
@@ -248,6 +252,17 @@ public class ThermalSettingsFragment extends Fragment
         }
 
         mAllPackagesAdapter.setEntries(filteredEntries, sections, positions);
+        updateEmptyState(filteredEntries.isEmpty());
+    }
+
+    private void updateEmptyState(boolean empty) {
+        if (mEmptyState == null) return;
+        mEmptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
+        if (empty) {
+            mEmptyState.setText(TextUtils.isEmpty(mSearchQuery)
+                    ? getString(R.string.thermal_no_apps)
+                    : getString(R.string.thermal_no_matching_apps, mSearchDisplayQuery));
+        }
     }
 
     private void rebuild() {

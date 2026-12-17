@@ -54,6 +54,7 @@ public class IconAppListPreferenceDialogFragment extends PreferenceDialogFragmen
     private final ExecutorService mExecutor = Executors.newSingleThreadExecutor();
     private AppListAdapter mAdapter;
     private RecyclerView mRecyclerView;
+    private TextView mStateView;
 
     public static IconAppListPreferenceDialogFragment newInstance(String key) {
         IconAppListPreferenceDialogFragment fragment = new IconAppListPreferenceDialogFragment();
@@ -67,6 +68,7 @@ public class IconAppListPreferenceDialogFragment extends PreferenceDialogFragmen
     protected View onCreateDialogView(Context context) {
         View view = LayoutInflater.from(context).inflate(R.layout.dialog_app_list, null);
         mRecyclerView = view.findViewById(R.id.app_list_recycler_view);
+        mStateView = view.findViewById(R.id.app_list_state);
         mAdapter = new AppListAdapter(mAppList);
         mRecyclerView.setLayoutManager(new LinearLayoutManager(context));
         mRecyclerView.setAdapter(mAdapter);
@@ -111,9 +113,22 @@ public class IconAppListPreferenceDialogFragment extends PreferenceDialogFragmen
                     if (mAdapter != null) {
                         mAdapter.notifyDataSetChanged();
                     }
+                    updateStateView();
                 });
             }
         });
+    }
+
+    private void updateStateView() {
+        if (mStateView == null) {
+            return;
+        }
+        if (mAppList.isEmpty()) {
+            mStateView.setText(R.string.vpp_apps_empty);
+            mStateView.setVisibility(View.VISIBLE);
+        } else {
+            mStateView.setVisibility(View.GONE);
+        }
     }
 
     @Override
@@ -162,14 +177,20 @@ public class IconAppListPreferenceDialogFragment extends PreferenceDialogFragmen
             holder.icon.setImageDrawable(app.icon);
             holder.name.setText(app.name);
             holder.checkbox.setChecked(app.isSelected);
+            holder.itemView.setContentDescription(holder.itemView.getContext().getString(
+                    R.string.vpp_app_state_description, app.name,
+                    holder.itemView.getContext().getString(app.isSelected
+                            ? R.string.vpp_app_selected : R.string.vpp_app_not_selected)));
 
-            View.OnClickListener clickListener = v -> {
-                app.isSelected = !app.isSelected;
-                holder.checkbox.setChecked(app.isSelected);
-            };
-
-            holder.itemView.setOnClickListener(clickListener);
-            holder.checkbox.setOnClickListener(clickListener);
+            holder.itemView.setOnClickListener(v -> {
+                int clickedPosition = holder.getBindingAdapterPosition();
+                if (clickedPosition == RecyclerView.NO_POSITION) {
+                    return;
+                }
+                AppInfo clickedApp = mApps.get(clickedPosition);
+                clickedApp.isSelected = !clickedApp.isSelected;
+                notifyItemChanged(clickedPosition);
+            });
         }
 
         @Override
