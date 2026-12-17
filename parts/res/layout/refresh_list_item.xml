@@ -14,18 +14,21 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="?android:attr/listPreferredItemHeight"
-    android:paddingBottom="4dp"
-    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-    android:paddingTop="4dp">
+    android:layout_marginVertical="2dp"
+    android:background="@drawable/parts_list_item_background"
+    android:gravity="center_vertical"
+    android:minHeight="88dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp">
 
     <ImageView
         android:id="@+id/app_icon"
-        android:layout_width="@android:dimen/app_icon_size"
-        android:layout_height="@android:dimen/app_icon_size"
-        android:layout_marginEnd="8dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
         android:contentDescription="@null"
+        android:importantForAccessibility="no"
         android:scaleType="centerInside" />
 
     <LinearLayout
@@ -38,38 +41,42 @@
             android:id="@+id/app_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="2dp"
-            android:ellipsize="marquee"
-            android:singleLine="true"
-            android:textAlignment="viewStart"
-            android:textAppearance="@android:style/TextAppearance.Material.Medium"
-            android:textColor="?android:attr/textColorPrimary" />
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.SettingsLib.TitleMedium"
+            android:textColor="@color/settingslib_materialColorOnSurface" />
 
         <TextView
             android:id="@+id/app_mode"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:background="?android:attr/selectableItemBackground"
+            android:minHeight="@dimen/parts_touch_target"
+            android:background="@drawable/parts_icon_button_background"
             android:clickable="true"
             android:drawableEnd="@drawable/ic_expand_more"
-            android:drawablePadding="4dp"
+            android:drawablePadding="8dp"
+            android:ellipsize="end"
             android:focusable="true"
-            android:paddingStart="8dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="4dp"
-            android:paddingBottom="4dp"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="?android:attr/textColorSecondary" />
-
+            android:gravity="center_vertical"
+            android:maxLines="2"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+            android:textColor="@color/settingslib_materialColorOnSecondaryContainer" />
     </LinearLayout>
 
     <ImageView
         android:id="@+id/state"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:padding="8dp"
+        android:layout_width="@dimen/parts_touch_target"
+        android:layout_height="@dimen/parts_touch_target"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/parts_icon_container"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:padding="12dp"
         android:scaleType="centerInside"
-        android:src="@drawable/ic_refresh_default" />
+        android:src="@drawable/ic_refresh_default"
+        android:tint="@color/settingslib_materialColorOnSecondaryContainer" />
 </LinearLayout>

@@ -19,6 +19,7 @@
     android:layout_height="wrap_content"
     android:background="?android:attr/selectableItemBackground"
     android:gravity="center_vertical"
+    android:minHeight="@dimen/parts_touch_target"
     android:orientation="horizontal"
     android:paddingStart="24dp"
     android:paddingEnd="24dp"
@@ -28,7 +29,9 @@
     <ImageView
         android:id="@+id/app_icon"
         android:layout_width="40dp"
-        android:layout_height="40dp" />
+        android:layout_height="40dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no" />
 
     <TextView
         android:id="@+id/app_name"
@@ -44,6 +47,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:clickable="false"
-        android:focusable="false" />
+        android:focusable="false"
+        android:importantForAccessibility="no" />
 
 </LinearLayout>

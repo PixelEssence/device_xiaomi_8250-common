@@ -244,8 +244,8 @@ public final class HbmUtils {
     private static int readInt(Context context, String key, int defValue) {
         final SharedPreferences prefs = getPreferences(context);
         try {
-            // SliderPreference (auto HBM threshold) stores an int, while the
-            // older CustomSeekBarPreference controls stored a string.
+            // SliderPreference controls store an int, while older builds
+            // stored the same values as strings.
             return prefs.getInt(key, defValue);
         } catch (ClassCastException e) {
             final String value = prefs.getString(key, null);

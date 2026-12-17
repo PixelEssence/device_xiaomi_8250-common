@@ -28,7 +28,7 @@
     <string name="auto_hbm_threshold_reset_title">Reset to default</string>
     <string name="auto_hbm_threshold_reset_summary">Restore default threshold (7000 lux)</string>
     <string name="hbm_disable_time_title">Disable delay</string>
-    <string name="hbm_disable_time_summary">Keep HBM on for this many seconds after light drops</string>
+    <string name="hbm_disable_time_summary">Current value: %d s</string>
     <string name="hbm_mode_warning">Long time usage of High brightness mode may damage your display</string>
 
     <!-- Thermal Profiles -->
@@ -86,6 +86,11 @@
     <string name="vpp_select_apps_summary_none">No apps selected</string>
     <string name="vpp_select_apps_summary_count">%d apps selected</string>
     <string name="vpp_select_apps_dialog_title">Select Video Apps</string>
+    <string name="vpp_apps_loading">Loading apps…</string>
+    <string name="vpp_apps_empty">No launchable apps found</string>
+    <string name="vpp_app_selected">Selected</string>
+    <string name="vpp_app_not_selected">Not selected</string>
+    <string name="vpp_app_state_description">%1$s, %2$s</string>
 
     <!-- Charging control strings -->
     <string name="charge_control_title">Charging control</string>
@@ -188,6 +193,8 @@
     <string name="thermal_video">Video playback</string>
     <string name="thermal_video_summary">Thermal policy tuned for video playback</string>
     <string name="thermal_app_overrides">App overrides</string>
+    <string name="thermal_no_apps">No launchable apps found</string>
+    <string name="thermal_no_matching_apps">No apps match “%1$s”</string>
     <string name="thermal_detail_clock_note">These are thermal ceilings, not fixed clocks. DVFS may choose lower frequencies. Performance variants delay CPU thermal caps; they do not force higher clocks. CPU4 is the performance cluster and CPU7 is the prime core; these configs do not directly set a CPU0–3 ceiling.</string>
     <string name="thermal_detail_controls_title">Other thermal controls</string>
     <string name="thermal_detail_cpu_title">CPU thermal ceilings</string>

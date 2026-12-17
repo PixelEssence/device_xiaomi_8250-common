@@ -15,4 +15,9 @@
      xmlns:android="http://schemas.android.com/apk/res/android"
      android:id="@+id/refresh_rv_view"
      android:layout_width="match_parent"
-     android:layout_height="wrap_content" />
+     android:layout_height="wrap_content"
+     android:clipToPadding="true"
+     android:overScrollMode="never"
+     android:paddingHorizontal="12dp"
+     android:paddingTop="8dp"
+     android:paddingBottom="8dp" />

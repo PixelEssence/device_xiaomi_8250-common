@@ -48,17 +48,17 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
                     android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
             </LinearLayout>
 
             <ImageView
                 android:id="@+id/thermal_system_expand"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/parts_touch_target"
+                android:layout_height="@dimen/parts_touch_target"
                 android:contentDescription="@string/thermal_system_expand"
-                android:padding="8dp"
+                android:padding="12dp"
                 android:src="@drawable/ic_expand_more"
                 android:tint="@color/settingslib_materialColorOnSurfaceVariant" />
         </LinearLayout>
@@ -81,8 +81,9 @@
             <TextView
                 android:id="@+id/thermal_base_profile"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:minHeight="@dimen/parts_touch_target"
                 android:background="@drawable/parts_icon_button_background"
                 android:clickable="true"
                 android:drawableEnd="@drawable/ic_expand_more"
@@ -90,9 +91,11 @@
                 android:ellipsize="end"
                 android:focusable="true"
                 android:gravity="center_vertical"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:paddingStart="16dp"
+                android:paddingTop="8dp"
                 android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
                 android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
                 android:textColor="@color/settingslib_materialColorOnSecondaryContainer" />
 
@@ -122,15 +125,19 @@
                 <RadioButton
                     android:id="@+id/thermal_region_global"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:minHeight="@dimen/parts_touch_target"
+                    android:gravity="center_vertical"
                     android:text="@string/thermal_region_global" />
 
                 <RadioButton
                     android:id="@+id/thermal_region_india"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:minHeight="@dimen/parts_touch_target"
+                    android:gravity="center_vertical"
                     android:text="@string/thermal_region_india" />
             </RadioGroup>
         </LinearLayout>
@@ -148,6 +155,20 @@
         android:text="@string/thermal_app_overrides"
         android:textAppearance="@style/TextAppearance.SettingsLib.TitleMedium"
         android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
+    <TextView
+        android:id="@+id/thermal_empty_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp"
+        android:text="@string/thermal_no_apps"
+        android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+        android:textColor="@color/settingslib_materialColorOnSurfaceVariant"
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/thermal_rv_view"
