@@ -29,7 +29,7 @@ import java.util.Map;
 
 public class ColorService extends Service {
     private static final String TAG = "ColorService";
-    private static final boolean DEBUG = true;
+    private static final boolean DEBUG = false;
 
     public static final String DISP_PARAM_NODE = "/sys/class/drm/card0-DSI-1/disp_param";
     public static final String DISPPARAM_GIR_OFF = "0xf0000000";
