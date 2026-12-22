@@ -29,10 +29,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'service vendor\.move_data_sh /system/bin/move_widevine_data\.sh\n(?:    [^\n]*\n)+\n', ''),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
-    # Only the 64-bit WFD executable is packaged by this tree.
-    'system_ext/etc/init/wfdservice.rc': blob_fixup()
-        .regex_replace(r'service wfdservice /system_ext/bin/wfdservice\n(?:    [^\n]*\n)+\n', '')
-        .regex_replace(r'on property:vendor\.wfdservice=(?:enable|disable)\n    (?:start|stop) wfdservice\n\n', ''),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     'vendor/etc/init/init.mi_thermald.rc': blob_fixup()
