@@ -195,12 +195,14 @@ endif
 endif
 
 # Health
+ifneq ($(TARGET_USES_ALIOTH_HEALTH),true)
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti
 
 ifneq ($(TARGET_IS_VAB),true)
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti_recovery
+endif
 endif
 
 # HotwordEnrollement app permissions
