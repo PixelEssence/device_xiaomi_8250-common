@@ -14,6 +14,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.Configuration;
+import android.media.AudioManager;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -33,6 +34,8 @@ public class ThermalService extends Service {
     private int mRetryCount;
     private ThermalUtils mThermalUtils;
     private IActivityTaskManager mActivityTaskManager;
+    private AudioManager mAudioManager;
+    private AudioManager.OnModeChangedListener mModeListener;
 
     private final Runnable mRefreshForeground = () -> refreshForegroundApp(false);
     private final Runnable mRetryForeground = () -> refreshForegroundApp(true);
@@ -67,6 +70,16 @@ public class ThermalService extends Service {
         registerReceiver(mIntentReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
         mReceiverRegistered = true;
 
+        mAudioManager = getSystemService(AudioManager.class);
+        if (mAudioManager != null) {
+            // The call screen opens before the call is connected.
+            mModeListener = mode -> {
+                if (!mDestroyed) refreshForegroundApp(true);
+            };
+            mAudioManager.addOnModeChangedListener(
+                    command -> mHandler.post(command), mModeListener);
+        }
+
         if (mActivityTaskManager != null) {
             try {
                 mActivityTaskManager.registerTaskStackListener(mTaskListener);
@@ -97,6 +110,11 @@ public class ThermalService extends Service {
                 Log.w(TAG, "Cannot unregister screen receiver", e);
             }
             mReceiverRegistered = false;
+        }
+
+        if (mAudioManager != null && mModeListener != null) {
+            mAudioManager.removeOnModeChangedListener(mModeListener);
+            mModeListener = null;
         }
 
         if (mTaskListenerRegistered && mActivityTaskManager != null) {

@@ -33,6 +33,7 @@ import android.widget.ListView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.SectionIndexer;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -66,6 +67,7 @@ public class ThermalSettingsFragment extends Fragment
     private TextView mSystemHeaderSummary;
     private TextView mEmptyState;
     private ImageView mSystemExpand;
+    private Switch mAutomaticSwitch;
     private TextView mBaseProfile;
     private RadioGroup mRegionGroup;
     private RadioButton mRegionGlobal;
@@ -104,6 +106,7 @@ public class ThermalSettingsFragment extends Fragment
         mSystemHeaderSummary = view.findViewById(R.id.thermal_system_header_summary);
         mEmptyState = view.findViewById(R.id.thermal_empty_state);
         mSystemExpand = view.findViewById(R.id.thermal_system_expand);
+        mAutomaticSwitch = view.findViewById(R.id.thermal_automatic_switch);
         mBaseProfile = view.findViewById(R.id.thermal_base_profile);
         mRegionGroup = view.findViewById(R.id.thermal_region_group);
         mRegionGlobal = view.findViewById(R.id.thermal_region_global);
@@ -120,6 +123,13 @@ public class ThermalSettingsFragment extends Fragment
         setSystemControlsExpanded(mSystemExpanded, false);
 
         mBaseProfile.setOnClickListener(v -> showBaseProfileDialog());
+        if (mAutomaticSwitch != null) {
+            mAutomaticSwitch.setChecked(mThermalUtils.isAutomaticEnabled());
+            mAutomaticSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                mThermalUtils.setAutomaticEnabled(isChecked);
+                mAllPackagesAdapter.notifyDataSetChanged();
+            });
+        }
         mRegionGroup.setOnCheckedChangeListener((group, checkedId) -> {
             if (mBindingRegion) return;
             int region = checkedId == R.id.thermal_region_india
@@ -283,6 +293,9 @@ public class ThermalSettingsFragment extends Fragment
         ThermalProfiles.Profile base =
                 ThermalProfiles.findBySconfig(region, mThermalUtils.getBaseSconfig());
         int baseTitle = base == null ? R.string.thermal_normal : base.titleRes;
+        if (mAutomaticSwitch != null) {
+            mAutomaticSwitch.setChecked(mThermalUtils.isAutomaticEnabled());
+        }
         mBaseProfile.setText(baseTitle);
         if (mSystemHeaderSummary != null) {
             int regionTitle = region == ThermalProfiles.REGION_INDIA
@@ -489,8 +502,13 @@ public class ThermalSettingsFragment extends Fragment
                     mThermalUtils.getStateForPackage(entry.info.packageName);
             ThermalProfiles.Profile profile = ThermalProfiles.findByStorageState(
                     ThermalUtils.getSelectedRegion(), packageState);
-            holder.mode.setText(profile == null
-                    ? R.string.thermal_system_default : profile.titleRes);
+            ThermalProfiles.Profile automaticProfile =
+                    packageState == ThermalUtils.STATE_DEFAULT
+                            ? mThermalUtils.getAutomaticProfile(entry.info.packageName) : null;
+            ThermalProfiles.Profile shownProfile =
+                    profile != null ? profile : automaticProfile;
+            holder.mode.setText(shownProfile == null
+                    ? R.string.thermal_system_default : shownProfile.titleRes);
             holder.mode.setOnClickListener(v -> showModeDialog(entry, packageState));
             holder.title.setOnClickListener(v -> holder.mode.performClick());
 
@@ -508,8 +526,8 @@ public class ThermalSettingsFragment extends Fragment
             });
 
             holder.touchIcon.setVisibility(View.VISIBLE);
-            holder.stateIcon.setImageResource(profile == null
-                    ? R.drawable.ic_thermal_default : profile.iconRes);
+            holder.stateIcon.setImageResource(shownProfile == null
+                    ? R.drawable.ic_thermal_default : shownProfile.iconRes);
         }
 
         private void setEntries(List<ApplicationsState.AppEntry> entries,

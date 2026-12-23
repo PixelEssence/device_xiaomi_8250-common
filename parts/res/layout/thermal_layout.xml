@@ -99,6 +99,23 @@
                 android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
                 android:textColor="@color/settingslib_materialColorOnSecondaryContainer" />
 
+            <Switch
+                android:id="@+id/thermal_automatic_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="@dimen/parts_touch_target"
+                android:text="@string/thermal_automatic_title"
+                android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                android:textColor="@color/settingslib_materialColorOnSurface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/thermal_automatic_summary"
+                android:textAppearance="@style/TextAppearance.SettingsLib.BodySmall"
+                android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

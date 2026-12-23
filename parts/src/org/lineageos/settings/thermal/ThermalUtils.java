@@ -31,6 +31,7 @@ public final class ThermalUtils {
 
     private static final String THERMAL_CONTROL = "thermal_control";
     private static final String PREF_BASE_SCONFIG = "thermal_base_sconfig";
+    private static final String PREF_AUTOMATIC_PROFILES = "thermal_automatic";
 
     // Keep historical buckets in place; only append new ones.
     private static final String[] PROFILE_PREFIXES = {
@@ -59,6 +60,7 @@ public final class ThermalUtils {
     private final Context mContext;
     private final SharedPreferences mSharedPrefs;
     private final Display mDisplay;
+    private final AutomaticProfiles mAutomaticProfiles;
     // Touching these nodes is owned by Parts; rotation stays separate.
     private static final int[] TOUCH_RESET_MODES = {
             Constants.MODE_TOUCH_GAME_MODE,
@@ -78,6 +80,7 @@ public final class ThermalUtils {
         DisplayManager displayManager = mContext.getSystemService(DisplayManager.class);
         mDisplay = displayManager == null ? null
                 : displayManager.getDisplay(Display.DEFAULT_DISPLAY);
+        mAutomaticProfiles = new AutomaticProfiles(mContext);
         mTouchFeature = getTouchFeature();
     }
 
@@ -160,6 +163,22 @@ public final class ThermalUtils {
         mSharedPrefs.edit().putInt(PREF_BASE_SCONFIG, sconfig).apply();
         startService(mContext);
         return true;
+    }
+
+    protected boolean isAutomaticEnabled() {
+        return mSharedPrefs.getBoolean(PREF_AUTOMATIC_PROFILES, true);
+    }
+
+    protected void setAutomaticEnabled(boolean enabled) {
+        mSharedPrefs.edit().putBoolean(PREF_AUTOMATIC_PROFILES, enabled).apply();
+        startService(mContext);
+    }
+
+    protected ThermalProfiles.Profile getAutomaticProfile(String packageName) {
+        if (!isAutomaticEnabled() || getBaseSconfig() != 0) return null;
+        Integer sconfig = mAutomaticProfiles.sconfigFor(packageName);
+        return sconfig == null ? null
+                : ThermalProfiles.findBySconfig(getSelectedRegion(), sconfig);
     }
 
     private ITouchFeature getTouchFeature() {
@@ -266,8 +285,11 @@ public final class ThermalUtils {
         new ThermalUtils(context).clearPackage(packageName);
     }
 
-    private int sconfigForState(int state) {
-        if (state == STATE_DEFAULT) return getBaseSconfig();
+    private int sconfigForState(String packageName, int state) {
+        if (state == STATE_DEFAULT) {
+            ThermalProfiles.Profile automatic = getAutomaticProfile(packageName);
+            return automatic == null ? getBaseSconfig() : automatic.sconfig;
+        }
         ThermalProfiles.Profile profile =
                 ThermalProfiles.findByStorageState(getSelectedRegion(), state);
         return profile == null ? getBaseSconfig() : profile.sconfig;
@@ -287,7 +309,7 @@ public final class ThermalUtils {
 
     protected boolean setThermalProfile(String packageName) {
         boolean thermalApplied =
-                writeThermalState(sconfigForState(getStateForPackage(packageName)));
+                writeThermalState(sconfigForState(packageName, getStateForPackage(packageName)));
         boolean touchApplied = updateTouchModes(packageName);
         return thermalApplied && touchApplied;
     }

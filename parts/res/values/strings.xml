@@ -147,7 +147,9 @@
     <string name="thermal_cpu_performance_cluster">CPU4 / performance cluster</string>
     <string name="thermal_cpu_prime_core">CPU7 / prime core</string>
     <string name="thermal_detail_meta">%1$s • ID %2$d\n%3$s</string>
-    <string name="thermal_gaming_summary">Highest gaming headroom before thermal caps</string>
+    <string name="thermal_gaming_summary">Full speed until the phone gets hot, then slower step by step.</string>
+    <string name="thermal_automatic_title">Automatic profiles</string>
+    <string name="thermal_automatic_summary">Games, the camera and calls get a suitable profile. Your own choices come first.</string>
     <string name="thermal_gpu_bin_note">On Alioth’s 670 MHz GPU bin: state 0≈670 MHz, 1≈587 MHz, 2≈525 MHz. Other speed bins may start lower; the cooling state is authoritative.</string>
     <string name="thermal_gpu_trigger_cap">%1$d°C → state %2$d ≈ %3$s</string>
     <string name="thermal_gpu_trigger_clear_cap">%1$d°C (clear %2$d°C) → state %3$d ≈ %4$s</string>
@@ -179,7 +181,7 @@
     <string name="thermal_sensor_model">CPU/GPU triggers reference VIRTUAL-SENSOR0. The Normal-family configs define it from quiet_therm, cpu_therm, battery, wifi_therm, pa_therm0, pa_therm1 and charger_therm0 with weights 362, 229, 108, -111, -224, 734 and -159 (sum 939, compensation 2169).</string>
     <string name="thermal_sensor_referenced">This config references the active VIRTUAL-SENSOR0 definition.</string>
     <string name="thermal_sustained_gaming">Sustained gaming</string>
-    <string name="thermal_sustained_gaming_summary">Moderate limits for longer gaming sessions</string>
+    <string name="thermal_sustained_gaming_summary">Fast while the phone is cool, then slower step by step. For long sessions.</string>
     <string name="thermal_system_collapse">Hide system profile controls</string>
     <string name="thermal_system_compact_summary">%1$s • %2$s</string>
     <string name="thermal_system_default">System profile</string>

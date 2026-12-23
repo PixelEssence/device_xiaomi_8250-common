@@ -9,6 +9,10 @@ final class ThermalProfiles {
     static final int REGION_GLOBAL = 0;
     static final int REGION_INDIA = 1;
 
+    static final int SCONFIG_CALLS = 8;
+    static final int SCONFIG_CAMERA = 12;
+    static final int SCONFIG_SUSTAINED_GAMING = 20;
+
     static final int CONTROL_BATTERY = 1 << 0;
     static final int CONTROL_TEMP_STATE = 1 << 1;
     static final int CONTROL_HOTPLUG = 1 << 2;
@@ -145,8 +149,8 @@ final class ThermalProfiles {
                         CONTROL_BATTERY | CONTROL_TEMP_STATE | CONTROL_LOW_BATTERY | CONTROL_HBM | CONTROL_BACKLIGHT | CONTROL_MODEM, false)),
         profile(8, 20, R.string.thermal_sustained_gaming, R.string.thermal_sustained_gaming_summary,
                 R.drawable.ic_thermal_sustained_gaming, policy("thermal-mgame.conf",
-                        ints(15, 48), ints(14, 45), ints(1766400, 710400),
-                        ints(15, 48), ints(14, 45), ints(1862400, 844800),
+                        ints(46, 48), ints(44, 45), ints(1766400, 710400),
+                        ints(46, 48), ints(44, 45), ints(1862400, 844800),
                         ints(48), ints(45), ints(2),
                         ints(37, 39, 41, 43, 45, 48, 60), ints(45, 48, 52),
                         CONTROL_BATTERY | CONTROL_TEMP_STATE | CONTROL_LOW_BATTERY | CONTROL_HBM | CONTROL_BACKLIGHT | CONTROL_MODEM | CONTROL_HOTPLUG, false)),
@@ -239,8 +243,8 @@ final class ThermalProfiles {
                         CONTROL_BATTERY | CONTROL_TEMP_STATE | CONTROL_LOW_BATTERY | CONTROL_HBM | CONTROL_BACKLIGHT | CONTROL_MODEM, false)),
         profile(8, 20, R.string.thermal_sustained_gaming, R.string.thermal_sustained_gaming_summary,
                 R.drawable.ic_thermal_sustained_gaming, policy("thermal-india-mgame.conf",
-                        ints(15, 48), ints(14, 45), ints(1766400, 710400),
-                        ints(15, 48), ints(14, 45), ints(1862400, 844800),
+                        ints(46, 48), ints(44, 45), ints(1766400, 710400),
+                        ints(46, 48), ints(44, 45), ints(1862400, 844800),
                         ints(48), ints(45), ints(2),
                         ints(37, 39, 41, 43, 45, 48, 60), ints(45, 48, 52),
                         CONTROL_BATTERY | CONTROL_TEMP_STATE | CONTROL_LOW_BATTERY | CONTROL_HBM | CONTROL_BACKLIGHT | CONTROL_MODEM | CONTROL_HOTPLUG, false)),
