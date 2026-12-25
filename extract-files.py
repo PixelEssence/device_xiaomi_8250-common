@@ -52,6 +52,17 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libcrypto_shim.so'),
     'vendor/etc/configstore/vpp.configstore.xml': blob_fixup()
         .regex_replace(r'(<capability key="enable" value=)"false"/>', r'\g<1>"true"/>'),
+    'system_ext/etc/init/wfdservice.rc': blob_fixup()
+        .regex_replace(
+            r'(service wfdservice /system_ext/bin/wfdservice\n(?:    [^\n]*\n)+)',
+            r'\g<1>    seccomp_policy /system_ext/etc/seccomp_policy/wfdservice64.policy\n',
+        )
+        .regex_replace(r'service wfdservice64 /system_ext/bin/wfdservice64',
+                       'service wfdservice64 /system_ext/bin/wfdservice')
+        .regex_replace(
+            r'(service wfdservice64 /system_ext/bin/wfdservice\n(?:    [^\n]*\n)+)',
+            r'\g<1>    seccomp_policy /system_ext/etc/seccomp_policy/wfdservice64.policy\n',
+        ),
 }  # fmt: skip
 
 
