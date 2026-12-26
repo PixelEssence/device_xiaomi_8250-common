@@ -137,6 +137,10 @@
     <!-- Telephony qualified networks service package name to bind to by default. -->
     <string name="config_qualified_networks_service_package">vendor.qti.iwlan</string>
 
+    <!-- Whether a handover to or from Wi-Fi calling needs the target network to report service.
+         The IWLAN service does not always report it, and stock does not check. -->
+    <bool name="config_enhanced_iwlan_handover_check">false</bool>
+
     <!-- Flag specifying whether or not IMS will use the ImsResolver dynamically -->
     <bool name="config_dynamic_bind_ims">true</bool>
 
